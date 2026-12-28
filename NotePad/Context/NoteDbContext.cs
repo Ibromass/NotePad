@@ -1,11 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 
-namespace NotePad.DbContext
+namespace NotePad.Context
 {
-    public class NoteDbContext : IdentityDbContext<IdentityUser>
+    public class NoteDbContext : DbContext
     {
 
         public NoteDbContext(DbContextOptions<NoteDbContext> options)
@@ -13,6 +12,6 @@ namespace NotePad.DbContext
         {
         }
 
-        public DbSet<NotePad.Models.Note> Notes { get; set; }
+        public DbSet<Models.Note> Notes { get; set; }
     }
 }
